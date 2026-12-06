@@ -1,4 +1,4 @@
-# MyBento 2.0 — Personal Productivity OS
+# MyBento 2.1 — Personal Productivity OS
 
 Responsive personal productivity workspace for Android/web and Windows desktop.
 
@@ -39,3 +39,14 @@ MyBento remembers the last cloud `updated_at` separately from local edit time. I
 
 ## Data and privacy
 Local data is stored in IndexedDB (with localStorage fallback). JSON backup excludes authentication tokens. Cloud sync is optional. Do not use this personal app as the sole store for critical business, financial, or legal records.
+
+
+## Version 2.1 stability notes
+- Mobile bottom navigation scrolls horizontally and brings the active section into view.
+- Sync avoids uploading when there are no local changes; server-side `updated_at` trigger is included in the SQL setup.
+- Reminder delivery checks for an active service worker before using it and falls back to the browser notification API where supported. A reminder is marked delivered only when display succeeds.
+- Legacy tasks whose category exactly matches an existing project name are migrated to the matching `projectId`.
+- Separate `any` and `maskable` app icon entries are provided.
+- Task date text is escaped and service-worker cache writes are attached to the fetch event lifecycle.
+
+After updating the SQL, re-run `supabase-setup.sql` in the Supabase SQL Editor. Back up your MyBento data before replacing the hosted files.
